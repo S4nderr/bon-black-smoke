@@ -208,6 +208,15 @@
       pays[i].href = TIKKIE;
       pays[i].target = '_blank';
       pays[i].rel = 'noopener';
+      // Een Tikkie-link kan geen bedrag meekrijgen. Zet het bedrag daarom op het
+      // klembord zodra iemand naar Tikkie gaat, dan hoeft die het alleen te plakken.
+      pays[i].addEventListener('click', function () {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(num(render())).catch(function () { /* dan typt de betaler het zelf */ });
+          }
+        } catch (e) { /* idem */ }
+      });
     }
 
     var copy = document.querySelector('[data-bon="copy"]');
