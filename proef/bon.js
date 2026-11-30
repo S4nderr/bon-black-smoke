@@ -235,6 +235,8 @@
     }
 
     render();
+    // Voor de pagina: het bedrag van dit moment, zoals het in Tikkie moet (bijv. "59,08")
+    window.BonBedrag = function () { return num(render()); };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
