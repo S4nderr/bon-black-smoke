@@ -1,37 +1,33 @@
-/* Gedeelde rekenkern voor de mockups. Elke mockup levert alleen opmaak;
-   deze kern bouwt de regels in [data-bon="list"] en vult de bedragen in. */
+/* Rekenkern van de bon: bouwt de regels in [data-bon="list"] en vult de bedragen in.
+   De pagina zelf regelt de opmaak, het printen en de stempel. */
 (function () {
   'use strict';
 
   var TIKKIE = 'https://tikkie.me/pay/jba8bmmop7rt5h8gdrna';
   var TIP_CENTS = 2000;
   var PAYERS = 6;
-  var BILL_CENTS = 47300;   // 460,00 - 7,00 water + 20,00 fooi
   var KEY = 'bon-black-smoke-2026-11-28';
   var FRACTIONS = [[1, 4], [1, 3], [1, 2]];
-  var GLYPH = { '1/2': '½', '1/3': '⅓', '1/4': '¼', '1/5': '⅕', '1/6': '⅙' };
   var NBSP = ' ';
-  // data-labels="plain" op de lijst: breuken als 1/2 in plaats van het breukteken
-  var listEl = document.querySelector('[data-bon="list"]');
-  var plain = !!listEl && listEl.getAttribute('data-labels') === 'plain';
 
+  // Bedragen in centen. qty = aantal op de bon, max = hoeveel hele stuks je kunt kiezen.
   var GROUPS = [
     { title: 'Drinken', items: [
-      { id: 'swinckels', name: 'Swinckels 0%', cents: 550, qty: 1, em: '🍺' },
-      { id: 'labamba', name: 'La Bamba', cents: 550, qty: 2, max: 2, em: '🍺' },
-      { id: 'negroni', name: 'Aged Negroni', cents: 1450, qty: 4, max: 4, em: '🥃' },
-      { id: 'colazero', name: 'Coca-Cola Zero', cents: 300, qty: 1, em: '🥤' },
-      { id: 'sprite', name: 'Sprite', cents: 300, qty: 1, em: '🥤' }
+      { id: 'swinckels', name: 'Swinckels 0%', cents: 550, qty: 1 },
+      { id: 'labamba', name: 'La Bamba', cents: 550, qty: 2, max: 2 },
+      { id: 'negroni', name: 'Aged Negroni', cents: 1450, qty: 4, max: 4 },
+      { id: 'colazero', name: 'Coca-Cola Zero', cents: 300, qty: 1 },
+      { id: 'sprite', name: 'Sprite', cents: 300, qty: 1 }
     ] },
     { title: 'Eten', items: [
-      { id: 'burger', name: 'Birria Burger', cents: 2850, qty: 1, em: '🍔' },
-      { id: 'brisket', name: '9 to 1 Brisket', cents: 4150, qty: 1, em: '🥩' },
-      { id: 'platter', name: 'Beef Platters', cents: 24000, qty: 2, max: 0, together: true, em: '🍖',
+      { id: 'burger', name: 'Birria Burger', cents: 2850, qty: 1 },
+      { id: 'brisket', name: '9 to 1 Brisket', cents: 4150, qty: 1 },
+      { id: 'platter', name: 'Beef Platters', cents: 24000, qty: 2, max: 0, together: true,
         fractions: [[1, 6], [1, 5], [1, 4], [1, 3], [1, 2]] },
-      { id: 'voodoo', name: 'Voodoo Fries', cents: 400, qty: 1, em: '🍟' },
-      { id: 'plain', name: 'Plain Fries', cents: 250, qty: 1, em: '🍟' },
-      { id: 'skewer', name: 'Bourdain Skewer', cents: 950, qty: 1, em: '🍢' },
-      { id: 'taco', name: 'Birria Taco', cents: 1550, qty: 3, max: 3, em: '🌮' }
+      { id: 'voodoo', name: 'Voodoo Fries', cents: 400, qty: 1 },
+      { id: 'plain', name: 'Plain Fries', cents: 250, qty: 1 },
+      { id: 'skewer', name: 'Bourdain Skewer', cents: 950, qty: 1 },
+      { id: 'taco', name: 'Birria Taco', cents: 1550, qty: 3, max: 3 }
     ] }
   ];
 
@@ -43,11 +39,10 @@
   function optionsFor(item) {
     var opts = [];
     (item.fractions || FRACTIONS).forEach(function (f) {
-      var key = f[0] + '/' + f[1];
-      opts.push({ key: key, label: plain ? key : (GLYPH[key] || key), n: f[0], d: f[1] });
+      opts.push({ key: f[0] + '/' + f[1], label: f[0] + '/' + f[1], n: f[0], d: f[1] });
     });
     for (var k = 1; k <= maxOf(item); k++) {
-      opts.push({ key: k + '/1', label: k + '×', n: k, d: 1 });
+      opts.push({ key: k + '/1', label: k + 'x', n: k, d: 1 });
     }
     return opts;
   }
@@ -57,11 +52,6 @@
 
   function lineCents(item, opt) {
     return opt ? Math.round(item.cents * opt.n / opt.d) : 0;
-  }
-
-  function restSub(item) {
-    if (item.together) return item.qty + ' platters, samen';
-    return item.qty > 1 ? item.qty + ' op de bon' : '';
   }
 
   function load() {
@@ -96,22 +86,17 @@
     GROUPS.forEach(function (group) {
       var sec = el('section', 'grp');
       sec.appendChild(el('h2', 'grp-t', group.title));
-      var body = el('div', 'grp-b');
       group.items.forEach(function (item) {
         var it = el('div', 'it');
         var row = el('button', 'row');
         row.type = 'button';
-        var ck = el('span', 'ck');
-        var em = el('span', 'em', item.em);
-        ck.setAttribute('aria-hidden', 'true');
-        em.setAttribute('aria-hidden', 'true');
+        var q = el('span', 'q');
         var tx = el('span', 'tx');
         var sub = el('span', 'sub');
         tx.appendChild(el('span', 'nm', item.name));
         tx.appendChild(sub);
         var amt = el('span', 'amt');
-        row.appendChild(ck);
-        row.appendChild(em);
+        row.appendChild(q);
         row.appendChild(tx);
         row.appendChild(amt);
         row.addEventListener('click', function () {
@@ -132,8 +117,12 @@
         seg.setAttribute('role', 'group');
         seg.setAttribute('aria-label', 'Jouw deel van ' + item.name);
         var opts = optionsFor(item).map(function (opt) {
-          var b = el('button', 'sg', opt.label);
+          var b = el('button', 'sg');
           b.type = 'button';
+          var bx = el('span', 'bx');
+          bx.setAttribute('aria-hidden', 'true');
+          b.appendChild(bx);
+          b.appendChild(el('span', 'lb', opt.label));
           b.addEventListener('click', function () {
             state[item.id] = opt.key;
             delete waiting[item.id];
@@ -145,10 +134,9 @@
           return opt;
         });
         it.appendChild(seg);
-        body.appendChild(it);
-        nodes[item.id] = { it: it, row: row, sub: sub, amt: amt, seg: seg, opts: opts };
+        sec.appendChild(it);
+        nodes[item.id] = { it: it, row: row, q: q, sub: sub, amt: amt, seg: seg, opts: opts };
       });
-      sec.appendChild(body);
       list.appendChild(sec);
     });
   }
@@ -178,23 +166,20 @@
       n.row.setAttribute('aria-pressed', chosen ? 'true' : 'false');
       n.row.setAttribute('aria-expanded', chosen || wait ? 'true' : 'false');
       n.seg.hidden = !(chosen || wait);
-      n.amt.textContent = chosen ? eur(cents) : eur(item.cents);
-      if (wait) n.sub.textContent = 'Kies je deel';
-      else if (chosen && chosen.d > 1) n.sub.textContent = chosen.label + ' van ' + eur(item.cents);
-      else if (chosen && chosen.n > 1) n.sub.textContent = chosen.n + ' × ' + eur(item.cents);
-      else n.sub.textContent = restSub(item);
+      n.q.textContent = chosen ? chosen.label : (wait ? '?' : String(item.qty));
+      n.amt.textContent = chosen ? num(cents) : num(item.cents);
+      if (wait) n.sub.textContent = 'Kruis je deel aan';
+      else if (chosen && chosen.d > 1) n.sub.textContent = 'van ' + num(item.cents);
+      else if (chosen && chosen.n > 1) n.sub.textContent = chosen.n + ' x ' + num(item.cents);
+      else n.sub.textContent = item.together ? 'samen' : '';
     });
-    var pct = Math.round(total / BILL_CENTS * 100);
-    document.documentElement.style.setProperty('--pct', String(pct));
     document.documentElement.classList.toggle('has-pick', picked > 0);
     setText('total', eur(total));
     setText('sub', eur(total - tipShare));
-    setText('num', num(total));
     setText('tip', eur(tipShare));
-    setText('pct', pct + '%');
     setText('count', picked === 0
-      ? 'Nu alleen de fooi'
-      : picked + (picked === 1 ? ' regel' : ' regels') + ' en de fooi');
+      ? 'Alleen fooi'
+      : picked + (picked === 1 ? ' regel' : ' regels') + ' + fooi');
     return total;
   }
 
@@ -250,6 +235,8 @@
     }
 
     render();
+    // Voor de pagina: het bedrag van dit moment, zoals het in Tikkie moet (bijv. "59,08")
+    window.BonBedrag = function () { return num(render()); };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
