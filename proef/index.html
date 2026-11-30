@@ -175,11 +175,38 @@
   .btn { display: block; width: 100%; margin-top: 20px; padding: 15px 12px; border-radius: 4px; background: var(--inkt); color: #fff; font: 700 23px/1.1 var(--bon); letter-spacing: .03em; text-align: center; }
   .note { margin-top: 10px; text-align: center; font-size: 16px; color: var(--grijs); }
 
-  /* Na de tik op betalen: melding dat het bedrag op het klembord staat, dan pas naar Tikkie */
-  .payinfo { margin-top: 20px; padding: 14px 14px 16px; border: 2px dashed var(--inkt); text-align: center; }
-  .pi-kop { font-size: 23px; font-weight: 800; }
-  .pi-tekst { margin-top: 5px; font-size: 18px; color: var(--grijs); }
-  .payinfo .btn { margin-top: 14px; }
+  /* Pop-up na de tik op betalen */
+  .pop {
+    position: fixed;
+    inset: 0;
+    width: min(340px, calc(100vw - 36px));
+    margin: auto;
+    padding: 26px 22px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #fefefd;
+    color: var(--inkt);
+    font: 500 20px/1.3 var(--bon);
+    letter-spacing: .02em;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .4);
+  }
+  .pop[open] { animation: pop-in .16s ease-out; }
+  @keyframes pop-in { from { transform: scale(.94); } to { transform: none; } }
+  .pop::backdrop { background: rgba(20, 20, 20, .5); }
+  .pop-kop { text-align: center; font-size: 29px; font-weight: 800; line-height: 1.15; }
+  .pop-kop mark {
+    padding: 0 7px 1px;
+    color: inherit;
+    background: linear-gradient(92deg, rgba(var(--stift), .95), rgba(var(--stift), .72) 55%, rgba(var(--stift), .92));
+    border-radius: 14px 4px 12px 5px / 6px 14px 5px 12px;
+    white-space: nowrap;
+  }
+  .pop-stappen { margin: 18px 0 0; padding: 14px 0 0 1.3em; border-top: 2px dashed var(--inkt); font-size: 21px; }
+  .pop-stappen li { padding: 3px 0 3px 4px; }
+  .pop-stappen li::marker { font-weight: 800; }
+  .pop-tekst { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--inkt); text-align: center; font-size: 21px; }
+  .pop .btn { margin-top: 20px; }
+  .pop-terug { display: block; width: 100%; margin-top: 4px; padding: 13px 0; font: 600 18px/1.2 var(--bon); letter-spacing: .02em; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
 
   .qrbox { position: relative; display: block; width: 148px; margin: 22px auto 0; }
   .qr { display: block; width: 100%; height: auto; fill: var(--inkt); }
@@ -274,11 +301,6 @@
         </div>
 
         <button class="btn only-mine" type="button" id="paybtn">Betaal <span data-bon="total"></span> via Tikkie</button>
-        <div class="payinfo only-mine" id="payinfo" role="status" hidden>
-          <p class="pi-kop" id="pi-kop"></p>
-          <p class="pi-tekst" id="pi-tekst"></p>
-          <a class="btn" data-bon="pay">Open Tikkie</a>
-        </div>
         <p class="note only-mine">Tikkie geldig t/m 14 december.</p>
         <a class="qrbox only-mine" data-bon="pay" aria-label="Open Tikkie">
           <svg class="qr" viewBox="-2 -2 33 33" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h3v1h-3zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h3v1h-3zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM14 4h4v1h-4zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h2v1h-2zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM0 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM18 9h7v1h-7zM28 9h1v1h-1zM3 10h1v1h-1zM6 10h2v1h-2zM9 10h3v1h-3zM17 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h3v1h-3zM11 11h3v1h-3zM18 11h2v1h-2zM21 11h2v1h-2zM24 11h1v1h-1zM28 11h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h8v1h-8zM25 12h2v1h-2zM0 13h1v1h-1zM4 13h2v1h-2zM7 13h4v1h-4zM15 13h2v1h-2zM18 13h2v1h-2zM22 13h1v1h-1zM26 13h3v1h-3zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h2v1h-2zM12 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM21 14h4v1h-4zM26 14h3v1h-3zM1 15h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h2v1h-2zM18 15h1v1h-1zM27 15h1v1h-1zM0 16h3v1h-3zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h3v1h-3zM16 16h1v1h-1zM18 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM10 17h2v1h-2zM15 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM12 18h7v1h-7zM20 18h1v1h-1zM22 18h3v1h-3zM26 18h1v1h-1zM2 19h4v1h-4zM7 19h1v1h-1zM12 19h1v1h-1zM14 19h4v1h-4zM19 19h1v1h-1zM22 19h3v1h-3zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h2v1h-2zM20 20h7v1h-7zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h2v1h-2zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h5v1h-5zM16 23h1v1h-1zM18 23h3v1h-3zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h3v1h-3zM15 24h3v1h-3zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h4v1h-4zM19 25h3v1h-3zM23 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h3v1h-3zM18 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h3v1h-3zM13 28h3v1h-3zM18 28h4v1h-4zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
@@ -296,6 +318,19 @@
     </div>
   </div>
 </div>
+
+<!-- Pop-up na de tik op betalen: het bedrag staat op het klembord, daarna pas naar Tikkie -->
+<dialog class="pop" id="pop" aria-labelledby="pop-kop">
+  <p class="pop-kop" id="pop-kop"></p>
+  <ol class="pop-stappen" id="pop-stappen">
+    <li>Tik hieronder op Open Tikkie</li>
+    <li>Houd het bedragveld ingedrukt</li>
+    <li>Kies Plak</li>
+  </ol>
+  <p class="pop-tekst" id="pop-tekst" hidden></p>
+  <a class="btn" data-bon="pay" id="pop-open">Open Tikkie</a>
+  <button class="pop-terug" type="button" id="pop-terug">Terug naar mijn bon</button>
+</dialog>
 
 <div class="bar show" id="bar">
   <div class="bar-in">
@@ -387,19 +422,39 @@
 
   /* Betalen in twee tikken: eerst het bedrag kopieren en dat melden, dan Tikkie openen */
   var payBtn = document.getElementById('paybtn');
-  var payInfo = document.getElementById('payinfo');
+  var pop = document.getElementById('pop');
+  function closePop() {
+    if (pop.close && pop.open) pop.close();
+    else pop.removeAttribute('open');
+  }
   function showPayInfo(copied, amount) {
     var euro = '€ ' + amount;
-    document.getElementById('pi-kop').textContent = copied
-      ? euro + ' staat op je klembord'
-      : 'Kopiëren lukte niet';
-    document.getElementById('pi-tekst').textContent = copied
-      ? 'Houd in Tikkie het bedragveld ingedrukt en kies Plak.'
-      : 'Vul in Tikkie zelf ' + euro + ' in.';
-    payBtn.hidden = true;
-    payInfo.hidden = false;
-    shapePaper();
+    var kop = document.getElementById('pop-kop');
+    var tekst = document.getElementById('pop-tekst');
+    kop.textContent = '';
+    if (copied) {
+      var mark = document.createElement('mark');
+      mark.textContent = euro;
+      kop.appendChild(mark);
+      kop.appendChild(document.createTextNode(' staat op je klembord'));
+    } else {
+      kop.textContent = 'Kopiëren lukte niet';
+      tekst.textContent = 'Vul in Tikkie zelf ' + euro + ' in.';
+    }
+    document.getElementById('pop-stappen').hidden = !copied;
+    tekst.hidden = copied;
+    if (pop.open) return;
+    if (pop.showModal) pop.showModal();
+    else pop.setAttribute('open', '');
   }
+  document.getElementById('pop-terug').addEventListener('click', closePop);
+  document.getElementById('pop-open').addEventListener('click', function () { setTimeout(closePop, 0); });
+  // Tik naast de pop-up (op de donkere achtergrond) sluit hem; een tik op de rand van de pop-up zelf niet
+  pop.addEventListener('click', function (e) {
+    if (e.target !== pop) return;
+    var r = pop.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePop();
+  });
   payBtn.addEventListener('click', function () {
     var amount = window.BonBedrag ? window.BonBedrag() : '';
     var told = false;
@@ -421,8 +476,7 @@
   function setMode(mine) {
     body.classList.toggle('mine', mine);
     body.classList.remove('ask');
-    payBtn.hidden = false;
-    payInfo.hidden = true;
+    closePop();
     if ('inert' in list) list.inert = mine;
     put(MODE_KEY, mine ? 'mijn' : null);
     window.scrollTo(0, 0);
