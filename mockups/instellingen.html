@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<title>Mockup 1 - Lijst</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body { background: #000; color: #fff; padding: 0 16px calc(118px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 430px; margin: 0 auto; }
+  .nav { display: flex; align-items: center; height: 44px; color: #0a84ff; font-size: 17px; }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: .4px; margin-top: 4px; }
+  .lede { margin: 2px 0 24px; color: rgba(235, 235, 245, .6); font-size: 15px; }
+
+  .grp { margin-bottom: 30px; }
+  .grp-t { margin: 0 4px 9px; font-size: 20px; font-weight: 700; letter-spacing: .38px; }
+  .grp-b { background: #1c1c1e; border-radius: 14px; overflow: hidden; }
+
+  .it { position: relative; }
+  .it + .it::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; left: 52px;
+    height: 1px;
+    background: #48484a;
+    transform: scaleY(.5);
+  }
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; }
+  button.row:active { background: #2c2c2e; }
+  .em { display: none; }
+  .ck { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #636366; }
+  .it.on .ck {
+    border-color: #0a84ff;
+    background: #0a84ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5l2.8 2.8L11 4.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat;
+  }
+  .it.wait .ck { border-color: #ff9f0a; }
+  .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .nm { font-size: 17px; letter-spacing: -.43px; }
+  .sub { font-size: 13px; color: rgba(235, 235, 245, .6); }
+  .it.wait .sub { color: #ff9f0a; }
+  .amt { font-size: 17px; color: rgba(235, 235, 245, .6); white-space: nowrap; }
+  .it.on .amt { color: #fff; }
+
+  .seg { display: flex; margin: 0 16px 12px 52px; padding: 2px; background: rgba(118, 118, 128, .24); border-radius: 9px; }
+  .sg { flex: 1; height: 32px; border-radius: 7px; font-size: 15px; font-weight: 500; text-align: center; }
+  .sg[aria-pressed="true"] { background: #636366; font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04); }
+
+  .foot { margin: 7px 16px 0; font-size: 13px; line-height: 1.35; color: rgba(235, 235, 245, .6); }
+  .act { display: block; width: 100%; min-height: 44px; padding: 11px 16px; font-size: 17px; color: #0a84ff; }
+  .act.del { color: #ff453a; }
+
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(28, 28, 30, .78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, .1);
+  }
+  .bar-in { max-width: 430px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bar small { display: block; font-size: 13px; color: rgba(235, 235, 245, .6); }
+  .bar strong { font-size: 28px; font-weight: 700; letter-spacing: .36px; }
+  .pay { padding: 14px 20px; border-radius: 14px; background: #0a84ff; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="nav" href="./">&lsaquo; Mockups</a>
+  <h1>Black Smoke</h1>
+  <p class="lede">Zaterdag 28 november, tafel 91. Tik aan wat jij had.</p>
+
+  <div data-bon="list"></div>
+
+  <section class="grp">
+    <div class="grp-b">
+      <div class="it on">
+        <div class="row"><span class="ck"></span><span class="tx"><span class="nm">Fooi</span></span><span class="amt" data-bon="tip"></span></div>
+      </div>
+    </div>
+    <p class="foot">De fooi van &euro;&nbsp;20 is door 6 gedeeld en telt altijd mee.</p>
+  </section>
+
+  <section class="grp">
+    <div class="grp-b">
+      <div class="it"><button class="act" type="button" data-bon="copy">Kopieer bedrag</button></div>
+      <div class="it"><button class="act del" type="button" data-bon="reset">Wis mijn keuzes</button></div>
+    </div>
+    <p class="foot">Tikkie vraagt zelf om het bedrag. De link is geldig t/m 14 december.</p>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div><small data-bon="count"></small><strong data-bon="total"></strong></div>
+    <a class="pay" data-bon="pay">Betaal via Tikkie</a>
+  </div>
+</div>
+<script src="bon.js"></script>
+</body>
+</html>

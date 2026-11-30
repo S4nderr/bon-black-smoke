@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex, nofollow">
+<title>Mockup 4 - Tegels</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body { background: #0c0c0e; color: #fff; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); min-height: 100vh; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(90% 60% at 50% 0%, #3a3a3f 0%, #17171a 55%, #0c0c0e 100%);
+  }
+  .wrap { max-width: 430px; margin: 0 auto; }
+  .nav { display: flex; align-items: center; height: 44px; color: rgba(255, 255, 255, .8); font-size: 17px; }
+
+  .tile, .it {
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .12);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+
+  /* Bovenste tegel: jouw deel, met een ring voor je aandeel in de hele bon */
+  .hero { display: flex; align-items: center; gap: 18px; padding: 18px; margin-bottom: 12px; }
+  .ring {
+    flex: none;
+    width: 82px; height: 82px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#ff9f0a calc(var(--pct, 0) * 1%), rgba(255, 255, 255, .16) 0);
+    -webkit-mask: radial-gradient(circle, #0000 29px, #000 30px);
+    mask: radial-gradient(circle, #0000 29px, #000 30px);
+  }
+  .ring-wrap { position: relative; flex: none; }
+  .ring-wrap span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-weight: 700; }
+  .hero small { display: block; font-size: 15px; color: rgba(255, 255, 255, .65); }
+  .hero strong { display: block; font-size: 38px; font-weight: 700; letter-spacing: -.6px; line-height: 1.1; }
+  .hero em { font-style: normal; font-size: 13px; color: rgba(255, 255, 255, .65); }
+
+  .grp-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .grp-b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; align-items: start; }
+
+  .it { display: flex; flex-direction: column; min-height: 118px; }
+  .it.on { background: #fff; color: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .it.wait { box-shadow: inset 0 0 0 2px #ff9f0a; }
+  .row {
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "em amt" "tx tx";
+    align-content: space-between;
+    row-gap: 10px;
+    width: 100%;
+    padding: 12px 14px 12px 12px;
+    border-radius: 26px;
+  }
+  .ck { display: none; }
+  .em { grid-area: em; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 23px; background: rgba(255, 255, 255, .14); }
+  .it.on .em { background: #ff9f0a; }
+  .amt { grid-area: amt; justify-self: end; padding-top: 4px; font-size: 15px; color: rgba(255, 255, 255, .65); white-space: nowrap; }
+  .it.on .amt { color: #000; font-weight: 700; }
+  .tx { grid-area: tx; display: flex; flex-direction: column; min-width: 0; }
+  .nm { font-size: 16px; font-weight: 600; letter-spacing: -.2px; line-height: 1.2; }
+  .sub { font-size: 13px; color: rgba(255, 255, 255, .6); }
+  .it.on .sub { color: rgba(0, 0, 0, .55); }
+  .it.wait .sub { color: #ff9f0a; }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px 12px; }
+  .sg { width: 33px; height: 33px; border-radius: 50%; background: rgba(0, 0, 0, .08); font-size: 14px; font-weight: 600; text-align: center; }
+  .it.wait .sg { background: rgba(255, 255, 255, .14); }
+  .sg[aria-pressed="true"] { background: #000; color: #fff; }
+
+  .fooi { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; background: #fff; color: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .fooi .em { background: #30d158; }
+  .fooi .tx { flex: 1; }
+  .fooi .sub { color: rgba(0, 0, 0, .55); }
+  .fooi b { font-size: 15px; font-weight: 700; }
+
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .links button { height: 54px; font-size: 15px; font-weight: 600; text-align: center; }
+  .foot { margin: 12px 8px 0; font-size: 13px; color: rgba(255, 255, 255, .6); text-align: center; }
+
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 16px calc(14px + env(safe-area-inset-bottom)); }
+  .pay {
+    display: block;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 18px 16px;
+    border-radius: 30px;
+    background: #0a84ff;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="nav" href="./">&lsaquo; Mockups</a>
+
+  <div class="tile hero">
+    <div class="ring-wrap"><div class="ring"></div><span data-bon="pct"></span></div>
+    <div>
+      <small>Jouw deel bij Black Smoke</small>
+      <strong data-bon="total"></strong>
+      <em>van de bon van &euro;&nbsp;473,00</em>
+    </div>
+  </div>
+
+  <div data-bon="list"></div>
+
+  <div class="tile fooi">
+    <span class="em" aria-hidden="true">&#128184;</span>
+    <span class="tx"><span class="nm">Fooi</span><span class="sub">Telt altijd mee</span></span>
+    <b data-bon="tip"></b>
+  </div>
+
+  <div class="links">
+    <button class="tile" type="button" data-bon="copy">Kopieer bedrag</button>
+    <button class="tile" type="button" data-bon="reset">Wis mijn keuzes</button>
+  </div>
+  <p class="foot">Tikkie vraagt zelf om het bedrag. Geldig t/m 14 december.</p>
+</div>
+
+<div class="dock">
+  <a class="pay" data-bon="pay">Betaal <span data-bon="total"></span> via Tikkie</a>
+</div>
+<script src="bon.js"></script>
+</body>
+</html>
