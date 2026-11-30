@@ -11,6 +11,9 @@
   var FRACTIONS = [[1, 4], [1, 3], [1, 2]];
   var GLYPH = { '1/2': '½', '1/3': '⅓', '1/4': '¼', '1/5': '⅕', '1/6': '⅙' };
   var NBSP = ' ';
+  // data-labels="plain" op de lijst: breuken als 1/2 in plaats van het breukteken
+  var listEl = document.querySelector('[data-bon="list"]');
+  var plain = !!listEl && listEl.getAttribute('data-labels') === 'plain';
 
   var GROUPS = [
     { title: 'Drinken', items: [
@@ -41,7 +44,7 @@
     var opts = [];
     (item.fractions || FRACTIONS).forEach(function (f) {
       var key = f[0] + '/' + f[1];
-      opts.push({ key: key, label: GLYPH[key] || key, n: f[0], d: f[1] });
+      opts.push({ key: key, label: plain ? key : (GLYPH[key] || key), n: f[0], d: f[1] });
     });
     for (var k = 1; k <= maxOf(item); k++) {
       opts.push({ key: k + '/1', label: k + '×', n: k, d: 1 });
@@ -185,6 +188,7 @@
     document.documentElement.style.setProperty('--pct', String(pct));
     document.documentElement.classList.toggle('has-pick', picked > 0);
     setText('total', eur(total));
+    setText('sub', eur(total - tipShare));
     setText('num', num(total));
     setText('tip', eur(tipShare));
     setText('pct', pct + '%');

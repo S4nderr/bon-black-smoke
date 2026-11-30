@@ -4,458 +4,333 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#121214">
 <meta name="robots" content="noindex, nofollow">
 <title>Bon Black Smoke - wat had jij?</title>
+<link rel="preload" href="fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
 <style>
+  @font-face {
+    font-family: "Sofia Sans Condensed";
+    src: url("fonts/sofia-sans-condensed.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
   :root {
-    color-scheme: dark;
-    --bg: #0c0b0a;
-    --paper: #1c1a17;
-    --ink: #ebe4d2;
-    --dim: #948e7f;
-    --line: #5b564b;
-    --accent: #ff8a3c;
-    --accent-ink: #1a0f06;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
-    --tooth: 14px;
+    --inkt: #161616;
+    --grijs: #6b6b6b;
+    --vlak: #e4e3de;
+    --stempel: #b3261e;
+    --bon: "Sofia Sans Condensed", "DIN Condensed", "Bahnschrift Condensed", "Arial Narrow", sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { overflow-x: clip; }
   body {
-    margin: 0;
-    padding: 22px 12px calc(104px + env(safe-area-inset-bottom));
-    background: radial-gradient(120% 60% at 50% 0%, #1a1512 0%, var(--bg) 60%) fixed var(--bg);
-    color: var(--ink);
-    font: 14px/1.45 var(--mono);
+    background: radial-gradient(120% 70% at 50% 0%, #1f1f22 0%, #121214 60%) fixed #121214;
+    color: #fff;
+    padding: 16px 10px calc(104px + env(safe-area-inset-bottom));
+    min-height: 100vh;
   }
+  body.mine { padding-bottom: 60px; }
 
-  /* Het papier: schaduw op de wrapper, want het masker knipt de schaduw anders weg */
-  .bon-wrap {
-    max-width: 420px;
-    margin: 0 auto;
-    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .65));
-  }
-  .bon {
-    padding: 34px 16px 40px;
-    background: linear-gradient(180deg, #211f1b 0%, #1b1916 35%, #1f1d19 68%, #191714 100%);
-    -webkit-mask:
-      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
-      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
-    mask:
-      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
-      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
-  }
-
-  .logo {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 10px;
-    margin: 6px 0 16px;
-    font-family: Impact, "HelveticaNeue-CondensedBlack", "Arial Narrow Bold", "Arial Narrow", "Roboto Condensed", sans-serif;
-    text-transform: uppercase;
-  }
-  .logo .bs {
-    display: flex;
-    align-items: center;
-    padding: 0 8px 0 10px;
-    border-left: 6px solid var(--ink);
-    border-right: 4px solid var(--ink);
-    font-size: 74px;
-    line-height: .95;
-    letter-spacing: -1px;
-  }
-  .logo .name {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    font-size: 34px;
-    line-height: .98;
-    letter-spacing: .5px;
-  }
-  .logo .name small {
-    margin-top: 4px;
-    font-size: 11.5px;
-    letter-spacing: 1.6px;
-    font-family: var(--mono);
-    color: var(--dim);
-  }
-
-  .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--dim); }
-  .intro {
-    margin: 14px 0 0;
-    padding: 10px 12px;
-    border: 1px dashed var(--line);
-    text-align: center;
-  }
-  .intro b { color: var(--accent); font-weight: 700; }
-
-  .rule { border-top: 1px dashed var(--line); margin: 12px 0; }
-  .rule.double { border-top: 3px double var(--ink); margin: 14px 0 10px; }
-
-  .cols, .row {
-    display: grid;
-    grid-template-columns: 3.4ch minmax(0, 1fr) 7ch 7ch;
-    column-gap: 1ch;
-    align-items: baseline;
-  }
-  .cols { color: var(--dim); }
-  .cols span:nth-child(n+3), .row .ep, .row .tot { text-align: right; }
-
-  h2 {
-    margin: 16px 0 4px;
-    font: inherit;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--dim);
-  }
-
-  .item { padding: 9px 0 11px; border-bottom: 1px dotted #36332d; }
-  .item:last-of-type { border-bottom: 0; }
-  .item .row { color: var(--dim); transition: color .15s; }
-  .item .row .tot { font-weight: 700; }
-  .item.on .row { color: var(--ink); }
-  .item.on .row .qty, .item.on .row .tot { color: var(--accent); }
-  .row .nm { overflow-wrap: anywhere; }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin: 7px 0 0 4.4ch;
-  }
-  .chip {
-    min-width: 42px;
+  /* De printer: een gleuf waar de bon uit komt */
+  .printer { max-width: 430px; margin: 0 auto; }
+  .slot {
+    position: relative;
+    z-index: 1;
     height: 38px;
-    padding: 0 8px;
-    border: 1px dashed var(--line);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #d6d6d4, #b9b9b6);
+    box-shadow: inset 0 1px 0 #f1f1ef, inset 0 -2px 0 #9b9b98, 0 2px 6px rgba(0, 0, 0, .5);
   }
-  .chip.none { color: var(--dim); }
-  .chip[aria-pressed="true"] {
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-  .chip.none[aria-pressed="true"] {
-    border: 1px solid var(--line);
-    background: #2a2722;
-    color: var(--ink);
-    font-weight: 400;
-  }
-  .chip:focus-visible, .pay:focus-visible, .ghost:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .fixed .row { color: var(--ink); }
-  .fixed .row .qty, .fixed .row .tot { color: var(--accent); }
-  .note { margin: 4px 0 0 4.4ch; color: var(--dim); }
-
-  .total {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-weight: 700;
-    font-size: 22px;
-    letter-spacing: .5px;
-  }
-  .total #total { color: var(--accent); }
-  .sub { color: var(--dim); margin-top: 2px; }
-
-  .pay {
-    display: block;
-    margin: 16px 0 0;
-    padding: 14px 12px;
+  .slot i {
+    position: absolute;
+    left: 12px; right: 12px; top: 15px;
+    height: 8px;
     border-radius: 4px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font: 700 16px/1.2 var(--mono);
-    letter-spacing: 1px;
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
+    background: #0d0d0d;
+    box-shadow: inset 0 2px 2px #000, 0 1px 0 #e6e6e4;
   }
-  .hint { margin: 10px 0 0; text-align: center; }
-  .hint b { color: var(--accent); }
-  .hint.dim { color: var(--dim); }
-  .actions { display: flex; gap: 8px; margin-top: 12px; }
-  .ghost {
-    flex: 1;
-    height: 40px;
-    border: 1px dashed var(--line);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
+  /* Alleen de bovenkant afsnijden: daar verdwijnt het papier in de gleuf */
+  .feed { position: relative; z-index: 2; margin: -17px 14px 0; clip-path: inset(0 -100vw -300vh -100vw); }
+  .shade { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55)); }
+  .shade.print { animation: print 1.3s cubic-bezier(.16, .8, .3, 1) both; }
+  .shade.tear { animation: tear .62s cubic-bezier(.5, 0, .9, .4) both; }
+  @keyframes print { from { transform: translateY(-100%); } to { transform: none; } }
+  @keyframes tear {
+    0%   { transform: none; }
+    18%  { transform: translateY(14px) rotate(.4deg); }
+    100% { transform: translateY(130vh) rotate(5deg); }
   }
 
-  .barcode {
-    height: 46px;
-    width: 72%;
-    margin: 22px auto 6px;
-    opacity: .85;
-    background: repeating-linear-gradient(90deg,
-      var(--ink) 0 2px, #0000 2px 4px,
-      var(--ink) 4px 5px, #0000 5px 9px,
-      var(--ink) 9px 12px, #0000 12px 14px,
-      var(--ink) 14px 15px, #0000 15px 17px,
-      var(--ink) 17px 21px, #0000 21px 23px);
+  .paper {
+    position: relative;
+    padding: 42px 26px 52px;
+    color: var(--inkt);
+    font: 500 19px/1.25 var(--bon);
+    letter-spacing: .02em;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, .2), rgba(0, 0, 0, .05) 18px, rgba(0, 0, 0, 0) 54px),
+      linear-gradient(176deg, rgba(0, 0, 0, 0) 150px, rgba(0, 0, 0, .05) 215px, rgba(0, 0, 0, 0) 300px),
+      linear-gradient(184deg, rgba(0, 0, 0, 0) 520px, rgba(0, 0, 0, .045) 600px, rgba(0, 0, 0, 0) 700px),
+      linear-gradient(0deg, rgba(0, 0, 0, .1), rgba(0, 0, 0, 0) 80px),
+      linear-gradient(90deg, rgba(0, 0, 0, .07), rgba(0, 0, 0, 0) 9%, rgba(255, 255, 255, .55) 46%, rgba(0, 0, 0, 0) 90%, rgba(0, 0, 0, .09)),
+      #f1f0ec;
   }
-  .foot { text-align: center; color: var(--dim); }
 
-  /* Vaste balk onderin: totaal blijft zichtbaar tijdens het scrollen */
+  .logo { display: flex; justify-content: center; align-items: stretch; gap: 10px; font-weight: 900; text-transform: uppercase; }
+  .logo .bs { display: flex; align-items: center; padding: 0 9px 0 11px; border-left: 7px solid var(--inkt); border-right: 4px solid var(--inkt); font-size: 80px; line-height: .8; letter-spacing: -1px; }
+  .logo .nm2 { display: flex; flex-direction: column; justify-content: center; font-size: 38px; line-height: .86; }
+  .logo .nm2 small { margin-top: 7px; font-size: 13px; font-weight: 600; letter-spacing: .16em; }
+
+  .meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 2px; color: var(--grijs); font-size: 17px; }
+  .logo + .meta { margin-top: 18px; }
+  .how { margin-top: 14px; text-align: center; font-size: 20px; font-weight: 700; }
+  .how span { display: block; font-weight: 500; color: var(--grijs); }
+
+  .rule { height: 0; margin: 14px 0; border-top: 2px dashed var(--inkt); }
+  .rule.dbl { height: 7px; border-bottom: 2px dashed var(--inkt); }
+
+  .grp-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .grp + .grp { margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--inkt); }
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 5px 0; color: var(--grijs); }
+  .it.on .row, .it.wait .row { color: var(--inkt); }
+  .em { display: none; }
+  .ck { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #a3a3a3; }
+  .it.on .ck {
+    border-color: var(--inkt);
+    background: var(--inkt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5l2.8 2.8L11 4.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+  }
+  .it.wait .ck { border: 1.5px dashed var(--inkt); }
+  .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.12; }
+  .nm { font-size: 21px; }
+  .it.on .nm { font-weight: 700; }
+  .sub { font-size: 16px; color: var(--grijs); }
+  .it.wait .sub { color: var(--inkt); font-weight: 700; }
+  .amt { font-size: 21px; white-space: nowrap; }
+  .it.on .amt { font-weight: 800; }
+
+  .seg { display: flex; gap: 4px; margin: 0 0 10px 34px; }
+  .sg { flex: 1; height: 38px; border-radius: 4px; background: var(--vlak); color: var(--inkt); font-size: 19px; font-weight: 600; text-align: center; }
+  .sg[aria-pressed="true"] { background: var(--inkt); color: #fff; }
+
+  .srow { display: flex; justify-content: space-between; align-items: baseline; font-size: 23px; font-weight: 700; }
+  .srow + .srow { margin-top: 11px; padding-top: 11px; border-top: 2px dashed var(--inkt); }
+  .srow.tot { font-size: 36px; font-weight: 900; letter-spacing: .01em; }
+
+  .btn { display: block; width: 100%; margin-top: 20px; padding: 15px 12px; border-radius: 6px; background: var(--inkt); color: #fff; font: 700 23px/1.1 var(--bon); letter-spacing: .03em; text-align: center; }
+  .note { margin-top: 10px; text-align: center; font-size: 16px; color: var(--grijs); }
+
+  .qrbox { position: relative; display: block; width: 148px; margin: 22px auto 0; }
+  .qr { display: block; width: 100%; height: auto; fill: var(--inkt); }
+  .stamp {
+    position: absolute;
+    left: 50%; top: 50%;
+    padding: 0 14px 2px;
+    border: 5px solid var(--stempel);
+    border-radius: 8px;
+    color: var(--stempel);
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    background: rgba(241, 240, 236, .9);
+    box-shadow: 0 0 0 3px rgba(241, 240, 236, .9);
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-11deg);
+  }
+  .stamp.slam { animation: slam .38s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes slam {
+    from { transform: translate(-50%, -50%) rotate(-11deg) scale(2.8); opacity: 0; }
+    to   { transform: translate(-50%, -50%) rotate(-11deg) scale(1); opacity: 1; }
+  }
+  .bye { margin-top: 18px; text-align: center; font-size: 38px; font-weight: 800; letter-spacing: .04em; color: #3a3a3a; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 12px; }
+  .links button { padding: 9px 2px; font: 600 18px/1.2 var(--bon); letter-spacing: .02em; color: var(--inkt); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Twee standen: kiezen (hele bon) en jouw eigen bon */
+  body.mine .only-kies, body:not(.mine) .only-mine { display: none !important; }
+  body.mine .it:not(.on), body.mine .seg, body.mine .ck { display: none !important; }
+  body.mine .row { min-height: 36px; cursor: default; }
+  body.mine .grp + .grp { margin-top: 0; padding-top: 0; border-top: 0; }
+
   .bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(14, 13, 12, .96);
-    border-top: 1px solid #34312b;
+    z-index: 5;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(24, 24, 26, .86);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s .25s;
   }
-  .bar-in {
-    max-width: 420px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+  .bar.show { transform: none; visibility: visible; transition: transform .25s ease; }
+  body.mine .bar { display: none; }
+  .bar-in { max-width: 430px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bar small { display: block; font-size: 12px; color: rgba(235, 235, 245, .6); }
+  .bar strong { font: 800 32px/1 var(--bon); letter-spacing: .02em; }
+  .bar .btn { width: auto; margin: 0; padding: 13px 20px; background: #f1f0ec; color: var(--inkt); font-size: 21px; white-space: nowrap; }
+
+  .paper :focus-visible { outline-color: var(--inkt); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shade.print, .shade.tear, .stamp.slam { animation: none; }
+    .bar, .bar.show { transition: none; }
   }
-  .bar small { display: block; color: var(--dim); }
-  .bar strong { font-size: 22px; color: var(--accent); }
-  .bar .pay { margin: 0; padding: 12px 18px; font-size: 14px; }
 </style>
 </head>
 <body>
 
-<div class="bon-wrap">
-<main class="bon">
+<div class="printer">
+  <div class="slot" aria-hidden="true"><i></i></div>
+  <div class="feed">
+    <div class="shade print" id="shade">
+      <main class="paper" id="paper">
 
-  <div class="logo" role="img" aria-label="Black Smoke, BBQ Bar Terras">
-    <span class="bs">BS</span>
-    <span class="name"><span>Black</span><span>Smoke</span><small>BBQ BAR TERRAS</small></span>
+        <div class="logo" role="img" aria-label="Black Smoke, BBQ Bar Terras">
+          <span class="bs">BS</span>
+          <span class="nm2"><span>Black</span><span>Smoke</span><small>BBQ BAR TERRAS</small></span>
+        </div>
+        <div class="meta"><span>Tafel 91</span><span>28.11.2026 15:56</span></div>
+        <div class="meta"><span>6 betalers</span><span>Bon 42409</span></div>
+
+        <p class="how only-kies">Tik aan wat jij had.<span>Gedeeld? Kies daarna je deel.</span></p>
+        <p class="how only-mine">Jouw deel van de bon</p>
+
+        <div class="rule dbl"></div>
+        <div data-bon="list" data-labels="plain" id="list"></div>
+        <div class="rule dbl"></div>
+
+        <div class="srow"><span>Jouw regels</span><span data-bon="sub"></span></div>
+        <div class="srow"><span>Fooi, telt altijd mee</span><span data-bon="tip"></span></div>
+        <div class="srow tot"><span>TOTAAL:</span><span data-bon="total"></span></div>
+
+        <button class="btn only-kies" type="button" id="end" data-go="mine">Print mijn bon</button>
+        <div class="links only-kies">
+          <button type="button" data-bon="reset">Wis mijn keuzes</button>
+        </div>
+
+        <a class="btn only-mine" data-bon="pay">Betaal <span data-bon="total"></span> via Tikkie</a>
+        <p class="note only-mine">Tikkie vraagt zelf om het bedrag. Geldig t/m 14 december.</p>
+        <a class="qrbox only-mine" data-bon="pay" aria-label="Open Tikkie">
+          <svg class="qr" viewBox="-2 -2 33 33" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h3v1h-3zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h3v1h-3zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM14 4h4v1h-4zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h2v1h-2zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM0 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM18 9h7v1h-7zM28 9h1v1h-1zM3 10h1v1h-1zM6 10h2v1h-2zM9 10h3v1h-3zM17 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h3v1h-3zM11 11h3v1h-3zM18 11h2v1h-2zM21 11h2v1h-2zM24 11h1v1h-1zM28 11h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h8v1h-8zM25 12h2v1h-2zM0 13h1v1h-1zM4 13h2v1h-2zM7 13h4v1h-4zM15 13h2v1h-2zM18 13h2v1h-2zM22 13h1v1h-1zM26 13h3v1h-3zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h2v1h-2zM12 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM21 14h4v1h-4zM26 14h3v1h-3zM1 15h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h2v1h-2zM18 15h1v1h-1zM27 15h1v1h-1zM0 16h3v1h-3zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h3v1h-3zM16 16h1v1h-1zM18 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM10 17h2v1h-2zM15 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM12 18h7v1h-7zM20 18h1v1h-1zM22 18h3v1h-3zM26 18h1v1h-1zM2 19h4v1h-4zM7 19h1v1h-1zM12 19h1v1h-1zM14 19h4v1h-4zM19 19h1v1h-1zM22 19h3v1h-3zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h2v1h-2zM20 20h7v1h-7zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h2v1h-2zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h5v1h-5zM16 23h1v1h-1zM18 23h3v1h-3zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h3v1h-3zM15 24h3v1h-3zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h4v1h-4zM19 25h3v1h-3zM23 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h3v1h-3zM18 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h3v1h-3zM13 28h3v1h-3zM18 28h4v1h-4zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
+          <span class="stamp" id="stamp" hidden>BETAALD</span>
+        </a>
+        <p class="bye only-mine">BEDANKT!!!</p>
+        <div class="links only-mine">
+          <button type="button" id="paid">Ik heb betaald</button>
+          <button type="button" data-bon="copy">Kopieer bedrag</button>
+          <button type="button" data-go="kies">Pas mijn keuzes aan</button>
+        </div>
+        <p class="note only-mine">De stempel zie alleen jij.</p>
+
+      </main>
+    </div>
   </div>
-
-  <div class="meta"><span>Tafel: 91</span><span>28.11.2026 15:56</span></div>
-  <div class="meta"><span>Betalers: 6</span><span>42409</span></div>
-
-  <p class="intro">Tik aan wat <b>jij</b> had.<br>Gedeeld? Kies 1/2, 1/3 of 1/4.</p>
-
-  <div class="rule"></div>
-  <div class="cols"><span>Qty</span><span>Omschrijving</span><span>E.P.</span><span>Jij</span></div>
-  <div class="rule"></div>
-
-  <div id="list"></div>
-
-  <div class="rule"></div>
-
-  <div class="fixed">
-    <div class="row"><span class="qty">1/6</span><span class="nm">Fooi</span><span class="ep">20,00</span><span class="tot" id="tip">3,33</span></div>
-    <div class="note">Staat altijd aan, voor iedereen.</div>
-  </div>
-
-  <div class="rule double"></div>
-  <div class="total"><span>Jouw totaal</span><span id="total">3,33</span></div>
-  <div class="sub" id="count"></div>
-
-  <a class="pay" href="https://tikkie.me/pay/jba8bmmop7rt5h8gdrna" target="_blank" rel="noopener">Betaal via Tikkie</a>
-  <p class="hint">Vul in Tikkie zelf het bedrag in: <b id="amount">&euro; 3,33</b></p>
-  <div class="actions">
-    <button class="ghost" id="copy" type="button">Kopieer bedrag</button>
-    <button class="ghost" id="reset" type="button">Alles wissen</button>
-  </div>
-  <p class="hint dim">Tikkie geldig t/m 14 december.</p>
-
-  <div class="barcode" aria-hidden="true"></div>
-  <p class="foot">Bedankt voor het eten!</p>
-
-</main>
 </div>
 
-<div class="bar">
+<div class="bar" id="bar">
   <div class="bar-in">
-    <div><small>Jouw totaal</small><strong id="bartotal">&euro; 3,33</strong></div>
-    <a class="pay" href="https://tikkie.me/pay/jba8bmmop7rt5h8gdrna" target="_blank" rel="noopener">Tikkie</a>
+    <div><small data-bon="count"></small><strong data-bon="total"></strong></div>
+    <button class="btn" type="button" data-go="mine">Print mijn bon</button>
   </div>
 </div>
 
+<script src="bon.js"></script>
 <script>
 (function () {
   'use strict';
-
-  var TIP_CENTS = 2000;
-  var PAYERS = 6;
-  var KEY = 'bon-black-smoke-2026-11-28';
-  var FRACTIONS = [[1, 4], [1, 3], [1, 2]];
-
-  // Bedragen in centen. max = hoeveel stuks er op de bon staan.
-  var GROUPS = [
-    { title: 'Drinken', items: [
-      { id: 'swinckels', name: 'Swinckels 0%', cents: 550 },
-      { id: 'labamba', name: 'La Bamba', cents: 550, max: 2 },
-      { id: 'negroni', name: '|BS| Aged Negroni', cents: 1450, max: 4 },
-      { id: 'colazero', name: 'Coca-Cola Zero', cents: 300 },
-      { id: 'sprite', name: 'Sprite', cents: 300 }
-    ] },
-    { title: 'Eten', items: [
-      { id: 'burger', name: 'Birria Burger', cents: 2850 },
-      { id: 'brisket', name: '9 to 1 Brisket', cents: 4150 },
-      { id: 'platter', name: 'Beef Platter 2x (samen)', cents: 24000, max: 0,
-        fractions: [[1, 6], [1, 5], [1, 4], [1, 3], [1, 2]] },
-      { id: 'voodoo', name: 'Voodoo Fries', cents: 400 },
-      { id: 'plain', name: 'Plain Fries', cents: 250 },
-      { id: 'skewer', name: 'Bourdain Skewer', cents: 950 },
-      { id: 'taco', name: 'Birria Taco', cents: 1550, max: 3 }
-    ] }
-  ];
-
-  var ITEMS = [];
-  GROUPS.forEach(function (g) { g.items.forEach(function (it) { ITEMS.push(it); }); });
-
-  function optionsFor(item) {
-    var opts = [];
-    (item.fractions || FRACTIONS).forEach(function (f) {
-      opts.push({ key: f[0] + '/' + f[1], label: f[0] + '/' + f[1], n: f[0], d: f[1] });
-    });
-    var max = item.max === undefined ? 1 : item.max;
-    for (var k = 1; k <= max; k++) {
-      opts.push({ key: k + '/1', label: k + 'x', n: k, d: 1 });
-    }
-    return opts;
-  }
-
-  function fmt(cents) {
-    return (cents / 100).toFixed(2).replace('.', ',');
-  }
-
-  function lineCents(item, key) {
-    if (!key) return 0;
-    var p = key.split('/');
-    return Math.round(item.cents * Number(p[0]) / Number(p[1]));
-  }
-
-  function load() {
-    var out = {};
-    try {
-      var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-      ITEMS.forEach(function (it) {
-        var ok = optionsFor(it).some(function (o) { return o.key === raw[it.id]; });
-        if (ok) out[it.id] = raw[it.id];
-      });
-    } catch (e) { /* geen opslag beschikbaar: dan begint de pagina leeg */ }
-    return out;
-  }
-
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* idem */ }
-  }
-
-  var state = load();
-  var tipShare = Math.round(TIP_CENTS / PAYERS);
+  var PAID_KEY = 'bon-black-smoke-2026-11-28-betaald';
+  var body = document.body;
+  var shade = document.getElementById('shade');
+  var paper = document.getElementById('paper');
   var list = document.getElementById('list');
-  var nodes = {};
+  var bar = document.getElementById('bar');
+  var stamp = document.getElementById('stamp');
+  var paidBtn = document.getElementById('paid');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var busy = false;
 
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
+  /* Papierrand: licht golvende zijkanten en een zigzag onderaan, zoals een afgescheurde bon */
+  function shapePaper() {
+    var w = paper.offsetWidth, h = paper.offsetHeight, tooth = 11, pts = [], y, i;
+    function left(yy) { return 3 + 2.6 * Math.sin(yy / 170) + 1.2 * Math.sin(yy / 61 + 1); }
+    function right(yy) { return 3 + 2.6 * Math.sin(yy / 190 + 2) + 1.2 * Math.sin(yy / 53); }
+    for (y = 0; y < h - tooth; y += 24) pts.push([left(y), y]);
+    var x0 = left(h - tooth), x1 = w - right(h - tooth);
+    var n = Math.max(8, Math.round((x1 - x0) / 13));
+    var step = (x1 - x0) / n;
+    for (i = 0; i < n; i++) {
+      pts.push([x0 + i * step, h - tooth]);
+      pts.push([x0 + (i + .5) * step, h]);
+    }
+    pts.push([x1, h - tooth]);
+    for (y = h - tooth - ((h - tooth) % 24); y >= 0; y -= 24) pts.push([w - right(y), y]);
+    paper.style.clipPath = 'polygon(' + pts.map(function (p) {
+      return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px';
+    }).join(',') + ')';
   }
 
-  GROUPS.forEach(function (group) {
-    list.appendChild(el('h2', '', group.title));
-    group.items.forEach(function (item) {
-      var sec = el('section', 'item');
-      var row = el('div', 'row');
-      var qty = el('span', 'qty', '-');
-      var tot = el('span', 'tot', '0,00');
-      row.appendChild(qty);
-      row.appendChild(el('span', 'nm', item.name));
-      row.appendChild(el('span', 'ep', fmt(item.cents)));
-      row.appendChild(tot);
-      sec.appendChild(row);
-
-      var chips = el('div', 'chips');
-      chips.setAttribute('role', 'group');
-      chips.setAttribute('aria-label', 'Jouw deel van ' + item.name);
-      var buttons = [];
-      [{ key: '', label: 'niet' }].concat(optionsFor(item)).forEach(function (opt) {
-        var b = el('button', 'chip' + (opt.key ? '' : ' none'), opt.label);
-        b.type = 'button';
-        b.addEventListener('click', function () {
-          if (!opt.key || state[item.id] === opt.key) delete state[item.id];
-          else state[item.id] = opt.key;
-          save();
-          render();
-        });
-        chips.appendChild(b);
-        buttons.push({ key: opt.key, node: b });
-      });
-      sec.appendChild(chips);
-      list.appendChild(sec);
-      nodes[item.id] = { sec: sec, qty: qty, tot: tot, buttons: buttons };
-    });
-  });
-
-  function render() {
-    var total = tipShare;
-    var picked = 0;
-    ITEMS.forEach(function (item) {
-      var key = state[item.id] || '';
-      var n = nodes[item.id];
-      var cents = lineCents(item, key);
-      total += cents;
-      if (key) picked++;
-      n.sec.classList.toggle('on', !!key);
-      n.qty.textContent = !key ? '-' : (key.slice(-2) === '/1' ? key.slice(0, -2) : key);
-      n.tot.textContent = fmt(cents);
-      n.buttons.forEach(function (b) {
-        b.node.setAttribute('aria-pressed', b.key === key ? 'true' : 'false');
-      });
-    });
-    document.getElementById('tip').textContent = fmt(tipShare);
-    document.getElementById('total').textContent = fmt(total);
-    document.getElementById('amount').textContent = '€ ' + fmt(total);
-    document.getElementById('bartotal').textContent = '€ ' + fmt(total);
-    document.getElementById('count').textContent = picked === 0
-      ? 'Nog niets aangetikt, alleen de fooi.'
-      : picked + (picked === 1 ? ' regel' : ' regels') + ' aangetikt + fooi';
-    return total;
+  function setMode(mine) {
+    body.classList.toggle('mine', mine);
+    if ('inert' in list) list.inert = mine;
+    window.scrollTo(0, 0);
+    shapePaper();
   }
 
-  var copyBtn = document.getElementById('copy');
-  copyBtn.addEventListener('click', function () {
-    var text = fmt(render());
-    function done(msg) {
-      copyBtn.textContent = msg;
-      setTimeout(function () { copyBtn.textContent = 'Kopieer bedrag'; }, 1800);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () { done('Gekopieerd: ' + text); },
-        function () { done('Lukt niet, typ over'); }
-      );
-    } else {
-      done('Lukt niet, typ over');
-    }
-  });
+  /* Bon scheurt af en valt weg, daarna print de printer de andere bon */
+  function swap(mine) {
+    if (busy) return;
+    if (reduce) { setMode(mine); return; }
+    busy = true;
+    shade.className = 'shade tear';
+    setTimeout(function () {
+      setMode(mine);
+      shade.className = 'shade';
+      void shade.offsetWidth;
+      shade.className = 'shade print';
+      setTimeout(function () { busy = false; }, 1300);
+    }, 620);
+  }
 
-  document.getElementById('reset').addEventListener('click', function () {
-    state = {};
-    save();
-    render();
-  });
+  var go = document.querySelectorAll('[data-go]');
+  for (var i = 0; i < go.length; i++) {
+    go[i].addEventListener('click', function () { swap(this.getAttribute('data-go') === 'mine'); });
+  }
 
-  render();
+  function isPaid() {
+    try { return localStorage.getItem(PAID_KEY) === '1'; } catch (e) { return false; }
+  }
+  function showPaid(paid, animate) {
+    stamp.hidden = !paid;
+    stamp.className = paid && animate && !reduce ? 'stamp slam' : 'stamp';
+    paidBtn.textContent = paid ? 'Stempel weghalen' : 'Ik heb betaald';
+  }
+  paidBtn.addEventListener('click', function () {
+    var paid = !isPaid();
+    try {
+      if (paid) localStorage.setItem(PAID_KEY, '1');
+      else localStorage.removeItem(PAID_KEY);
+    } catch (e) { /* zonder opslag blijft de stempel alleen tot je de pagina sluit */ }
+    showPaid(paid, true);
+  });
+  showPaid(isPaid(), false);
+
+  shapePaper();
+  if ('ResizeObserver' in window) new ResizeObserver(shapePaper).observe(paper);
+  else window.addEventListener('resize', shapePaper);
+
+  /* Balk onderin: zichtbaar zolang de knop onderaan de bon niet in beeld is */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle('show', !entries[entries.length - 1].isIntersecting);
+    }).observe(document.getElementById('end'));
+  } else {
+    bar.classList.add('show');
+  }
 })();
 </script>
 </body>

@@ -1,7 +1,6 @@
-The font files in this folder are redistributed under the SIL Open Font License, Version 1.1.
+The font file in this folder is redistributed under the SIL Open Font License, Version 1.1.
 Full licence text: https://openfontlicense.org/open-font-license-official-text/
 
-chivo-mono.woff2     Chivo Mono        Copyright The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo)
-big-shoulders.woff2  Big Shoulders     Copyright The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+sofia-sans-condensed.woff2  Sofia Sans Condensed  Copyright The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
 
-Latin subsets, unmodified, as packaged by Fontsource (https://fontsource.org).
+Latin subset, unmodified, as packaged by Fontsource (https://fontsource.org).
