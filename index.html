@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0b0a">
+<meta name="robots" content="noindex, nofollow">
+<title>Bon Black Smoke - wat had jij?</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c0b0a;
+    --paper: #1c1a17;
+    --ink: #ebe4d2;
+    --dim: #948e7f;
+    --line: #5b564b;
+    --accent: #ff8a3c;
+    --accent-ink: #1a0f06;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+    --tooth: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 22px 12px calc(104px + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 60% at 50% 0%, #1a1512 0%, var(--bg) 60%) fixed var(--bg);
+    color: var(--ink);
+    font: 14px/1.45 var(--mono);
+  }
+
+  /* Het papier: schaduw op de wrapper, want het masker knipt de schaduw anders weg */
+  .bon-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .65));
+  }
+  .bon {
+    padding: 34px 16px 40px;
+    background: linear-gradient(180deg, #211f1b 0%, #1b1916 35%, #1f1d19 68%, #191714 100%);
+    -webkit-mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+  }
+
+  .logo {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+    margin: 6px 0 16px;
+    font-family: Impact, "HelveticaNeue-CondensedBlack", "Arial Narrow Bold", "Arial Narrow", "Roboto Condensed", sans-serif;
+    text-transform: uppercase;
+  }
+  .logo .bs {
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 10px;
+    border-left: 6px solid var(--ink);
+    border-right: 4px solid var(--ink);
+    font-size: 74px;
+    line-height: .95;
+    letter-spacing: -1px;
+  }
+  .logo .name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 34px;
+    line-height: .98;
+    letter-spacing: .5px;
+  }
+  .logo .name small {
+    margin-top: 4px;
+    font-size: 11.5px;
+    letter-spacing: 1.6px;
+    font-family: var(--mono);
+    color: var(--dim);
+  }
+
+  .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--dim); }
+  .intro {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    text-align: center;
+  }
+  .intro b { color: var(--accent); font-weight: 700; }
+
+  .rule { border-top: 1px dashed var(--line); margin: 12px 0; }
+  .rule.double { border-top: 3px double var(--ink); margin: 14px 0 10px; }
+
+  .cols, .row {
+    display: grid;
+    grid-template-columns: 3.4ch minmax(0, 1fr) 7ch 7ch;
+    column-gap: 1ch;
+    align-items: baseline;
+  }
+  .cols { color: var(--dim); }
+  .cols span:nth-child(n+3), .row .ep, .row .tot { text-align: right; }
+
+  h2 {
+    margin: 16px 0 4px;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .item { padding: 9px 0 11px; border-bottom: 1px dotted #36332d; }
+  .item:last-of-type { border-bottom: 0; }
+  .item .row { color: var(--dim); transition: color .15s; }
+  .item .row .tot { font-weight: 700; }
+  .item.on .row { color: var(--ink); }
+  .item.on .row .qty, .item.on .row .tot { color: var(--accent); }
+  .row .nm { overflow-wrap: anywhere; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 7px 0 0 4.4ch;
+  }
+  .chip {
+    min-width: 42px;
+    height: 38px;
+    padding: 0 8px;
+    border: 1px dashed var(--line);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .chip.none { color: var(--dim); }
+  .chip[aria-pressed="true"] {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+  .chip.none[aria-pressed="true"] {
+    border: 1px solid var(--line);
+    background: #2a2722;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .chip:focus-visible, .pay:focus-visible, .ghost:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .fixed .row { color: var(--ink); }
+  .fixed .row .qty, .fixed .row .tot { color: var(--accent); }
+  .note { margin: 4px 0 0 4.4ch; color: var(--dim); }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: .5px;
+  }
+  .total #total { color: var(--accent); }
+  .sub { color: var(--dim); margin-top: 2px; }
+
+  .pay {
+    display: block;
+    margin: 16px 0 0;
+    padding: 14px 12px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 700 16px/1.2 var(--mono);
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .hint { margin: 10px 0 0; text-align: center; }
+  .hint b { color: var(--accent); }
+  .hint.dim { color: var(--dim); }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .ghost {
+    flex: 1;
+    height: 40px;
+    border: 1px dashed var(--line);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .barcode {
+    height: 46px;
+    width: 72%;
+    margin: 22px auto 6px;
+    opacity: .85;
+    background: repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, #0000 2px 4px,
+      var(--ink) 4px 5px, #0000 5px 9px,
+      var(--ink) 9px 12px, #0000 12px 14px,
+      var(--ink) 14px 15px, #0000 15px 17px,
+      var(--ink) 17px 21px, #0000 21px 23px);
+  }
+  .foot { text-align: center; color: var(--dim); }
+
+  /* Vaste balk onderin: totaal blijft zichtbaar tijdens het scrollen */
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(14, 13, 12, .96);
+    border-top: 1px solid #34312b;
+  }
+  .bar-in {
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .bar small { display: block; color: var(--dim); }
+  .bar strong { font-size: 22px; color: var(--accent); }
+  .bar .pay { margin: 0; padding: 12px 18px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="bon-wrap">
+<main class="bon">
+
+  <div class="logo" role="img" aria-label="Black Smoke, BBQ Bar Terras">
+    <span class="bs">BS</span>
+    <span class="name"><span>Black</span><span>Smoke</span><small>BBQ BAR TERRAS</small></span>
+  </div>
+
+  <div class="meta"><span>Tafel: 91</span><span>28.11.2026 15:56</span></div>
+  <div class="meta"><span>Betalers: 6</span><span>42409</span></div>
+
+  <p class="intro">Tik aan wat <b>jij</b> had.<br>Gedeeld? Kies 1/2, 1/3 of 1/4.</p>
+
+  <div class="rule"></div>
+  <div class="cols"><span>Qty</span><span>Omschrijving</span><span>E.P.</span><span>Jij</span></div>
+  <div class="rule"></div>
+
+  <div id="list"></div>
+
+  <div class="rule"></div>
+
+  <div class="fixed">
+    <div class="row"><span class="qty">1/6</span><span class="nm">Fooi</span><span class="ep">20,00</span><span class="tot" id="tip">3,33</span></div>
+    <div class="note">Staat altijd aan, voor iedereen.</div>
+  </div>
+
+  <div class="rule double"></div>
+  <div class="total"><span>Jouw totaal</span><span id="total">3,33</span></div>
+  <div class="sub" id="count"></div>
+
+  <a class="pay" href="https://tikkie.me/pay/jba8bmmop7rt5h8gdrna" target="_blank" rel="noopener">Betaal via Tikkie</a>
+  <p class="hint">Vul in Tikkie zelf het bedrag in: <b id="amount">&euro; 3,33</b></p>
+  <div class="actions">
+    <button class="ghost" id="copy" type="button">Kopieer bedrag</button>
+    <button class="ghost" id="reset" type="button">Alles wissen</button>
+  </div>
+  <p class="hint dim">Tikkie geldig t/m 14 december.</p>
+
+  <div class="barcode" aria-hidden="true"></div>
+  <p class="foot">Bedankt voor het eten!</p>
+
+</main>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div><small>Jouw totaal</small><strong id="bartotal">&euro; 3,33</strong></div>
+    <a class="pay" href="https://tikkie.me/pay/jba8bmmop7rt5h8gdrna" target="_blank" rel="noopener">Tikkie</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TIP_CENTS = 2000;
+  var PAYERS = 6;
+  var KEY = 'bon-black-smoke-2026-11-28';
+  var FRACTIONS = [[1, 4], [1, 3], [1, 2]];
+
+  // Bedragen in centen. max = hoeveel stuks er op de bon staan.
+  var GROUPS = [
+    { title: 'Drinken', items: [
+      { id: 'swinckels', name: 'Swinckels 0%', cents: 550 },
+      { id: 'labamba', name: 'La Bamba', cents: 550, max: 2 },
+      { id: 'negroni', name: '|BS| Aged Negroni', cents: 1450, max: 4 },
+      { id: 'colazero', name: 'Coca-Cola Zero', cents: 300 },
+      { id: 'sprite', name: 'Sprite', cents: 300 }
+    ] },
+    { title: 'Eten', items: [
+      { id: 'burger', name: 'Birria Burger', cents: 2850 },
+      { id: 'brisket', name: '9 to 1 Brisket', cents: 4150 },
+      { id: 'platter', name: 'Beef Platter 2x (samen)', cents: 24000, max: 0,
+        fractions: [[1, 6], [1, 5], [1, 4], [1, 3], [1, 2]] },
+      { id: 'voodoo', name: 'Voodoo Fries', cents: 400 },
+      { id: 'plain', name: 'Plain Fries', cents: 250 },
+      { id: 'skewer', name: 'Bourdain Skewer', cents: 950 },
+      { id: 'taco', name: 'Birria Taco', cents: 1550, max: 3 }
+    ] }
+  ];
+
+  var ITEMS = [];
+  GROUPS.forEach(function (g) { g.items.forEach(function (it) { ITEMS.push(it); }); });
+
+  function optionsFor(item) {
+    var opts = [];
+    (item.fractions || FRACTIONS).forEach(function (f) {
+      opts.push({ key: f[0] + '/' + f[1], label: f[0] + '/' + f[1], n: f[0], d: f[1] });
+    });
+    var max = item.max === undefined ? 1 : item.max;
+    for (var k = 1; k <= max; k++) {
+      opts.push({ key: k + '/1', label: k + 'x', n: k, d: 1 });
+    }
+    return opts;
+  }
+
+  function fmt(cents) {
+    return (cents / 100).toFixed(2).replace('.', ',');
+  }
+
+  function lineCents(item, key) {
+    if (!key) return 0;
+    var p = key.split('/');
+    return Math.round(item.cents * Number(p[0]) / Number(p[1]));
+  }
+
+  function load() {
+    var out = {};
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+      ITEMS.forEach(function (it) {
+        var ok = optionsFor(it).some(function (o) { return o.key === raw[it.id]; });
+        if (ok) out[it.id] = raw[it.id];
+      });
+    } catch (e) { /* geen opslag beschikbaar: dan begint de pagina leeg */ }
+    return out;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* idem */ }
+  }
+
+  var state = load();
+  var tipShare = Math.round(TIP_CENTS / PAYERS);
+  var list = document.getElementById('list');
+  var nodes = {};
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  GROUPS.forEach(function (group) {
+    list.appendChild(el('h2', '', group.title));
+    group.items.forEach(function (item) {
+      var sec = el('section', 'item');
+      var row = el('div', 'row');
+      var qty = el('span', 'qty', '-');
+      var tot = el('span', 'tot', '0,00');
+      row.appendChild(qty);
+      row.appendChild(el('span', 'nm', item.name));
+      row.appendChild(el('span', 'ep', fmt(item.cents)));
+      row.appendChild(tot);
+      sec.appendChild(row);
+
+      var chips = el('div', 'chips');
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', 'Jouw deel van ' + item.name);
+      var buttons = [];
+      [{ key: '', label: 'niet' }].concat(optionsFor(item)).forEach(function (opt) {
+        var b = el('button', 'chip' + (opt.key ? '' : ' none'), opt.label);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (!opt.key || state[item.id] === opt.key) delete state[item.id];
+          else state[item.id] = opt.key;
+          save();
+          render();
+        });
+        chips.appendChild(b);
+        buttons.push({ key: opt.key, node: b });
+      });
+      sec.appendChild(chips);
+      list.appendChild(sec);
+      nodes[item.id] = { sec: sec, qty: qty, tot: tot, buttons: buttons };
+    });
+  });
+
+  function render() {
+    var total = tipShare;
+    var picked = 0;
+    ITEMS.forEach(function (item) {
+      var key = state[item.id] || '';
+      var n = nodes[item.id];
+      var cents = lineCents(item, key);
+      total += cents;
+      if (key) picked++;
+      n.sec.classList.toggle('on', !!key);
+      n.qty.textContent = !key ? '-' : (key.slice(-2) === '/1' ? key.slice(0, -2) : key);
+      n.tot.textContent = fmt(cents);
+      n.buttons.forEach(function (b) {
+        b.node.setAttribute('aria-pressed', b.key === key ? 'true' : 'false');
+      });
+    });
+    document.getElementById('tip').textContent = fmt(tipShare);
+    document.getElementById('total').textContent = fmt(total);
+    document.getElementById('amount').textContent = '€ ' + fmt(total);
+    document.getElementById('bartotal').textContent = '€ ' + fmt(total);
+    document.getElementById('count').textContent = picked === 0
+      ? 'Nog niets aangetikt, alleen de fooi.'
+      : picked + (picked === 1 ? ' regel' : ' regels') + ' aangetikt + fooi';
+    return total;
+  }
+
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function () {
+    var text = fmt(render());
+    function done(msg) {
+      copyBtn.textContent = msg;
+      setTimeout(function () { copyBtn.textContent = 'Kopieer bedrag'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { done('Gekopieerd: ' + text); },
+        function () { done('Lukt niet, typ over'); }
+      );
+    } else {
+      done('Lukt niet, typ over');
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    state = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
